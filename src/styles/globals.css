@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Markenfarben */
+  --color-ink-950: #07080d;
+  --color-ink-900: #0b0d14;
+  --color-ink-800: #12151f;
+  --color-ink-700: #1b1f2c;
+  --color-ink-600: #2a3040;
+
+  --color-gold-400: #ffc94d;
+  --color-gold-500: #f5b301;
+  --color-gold-600: #d99a00;
+
+  --color-mint-400: #4ade9b;
+  --color-mint-500: #22c07d;
+
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: #e8eaf0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Der Marquee hält an, wenn die Maus darüber liegt – und läuft gar nicht
+   erst los, wenn reduzierte Bewegung gewünscht ist. */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

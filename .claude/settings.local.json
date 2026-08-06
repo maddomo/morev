@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npx --yes create-t3-app@latest . --CI --tailwind --trpc --appRouter --noGit --noInstall)",
+      "Bash(npx --yes create-t3-app@latest t3tmp --CI --tailwind --trpc --appRouter --noGit --noInstall)",
+      "Bash(mv t3tmp/* t3tmp/.[!.]* . 2>/dev/null; rmdir t3tmp; ls -la)",
+      "Bash(npm install *)",
+      "Bash(xargs sed -i 's/bg-gradient-to-/bg-linear-to-/g')",
+      "Bash(npm run *)",
+      "Bash(curl -sf -o /dev/null http://localhost:3000)",
+      "Bash(break)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000)",
+      "Bash(echo \"HTTP: $\\(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000\\)\")",
+      "Read(//tmp/**)"
+    ],
+    "additionalDirectories": [
+      "/home/moritz/personalProjects/newProjekt/t3tmp"
+    ]
+  }
+}
