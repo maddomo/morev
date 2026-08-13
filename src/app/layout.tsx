@@ -6,7 +6,7 @@ import { Geist } from "next/font/google";
 import { TRPCReactProvider } from "~/trpc/react";
 
 export const metadata: Metadata = {
-  title: "TapReview – NFC-Schilder für mehr Google-Bewertungen",
+  title: "ReviewClick – NFC-Schilder für mehr Google-Bewertungen",
   description:
     "Mit einem Tipp aufs Handy direkt zur Google-Bewertung. NFC-Schilder und Karten für Restaurants, Friseure, Werkstätten und Praxen. Ohne App, ohne Abo.",
   icons: [{ rel: "icon", url: "/favicon.ico" }],
