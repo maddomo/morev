@@ -32,7 +32,7 @@ export function Footer() {
         </nav>
 
         <p className="text-sm text-white/35">
-          © {new Date().getFullYear()} TapReview
+          © {new Date().getFullYear()} ReviewClick
         </p>
       </div>
     </footer>
