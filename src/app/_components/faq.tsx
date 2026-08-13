@@ -24,11 +24,6 @@ const faqs = [
     answer:
       "Ja. Wenn du zum Beispiel den Betrieb umbenennst oder auf ein anderes Portal verweisen willst, ändern wir den hinterlegten Link – das Schild selbst bleibt.",
   },
-  {
-    question: "Wie schnell ist die Lieferung?",
-    answer:
-      "Standardschilder sind in der Regel in 2–4 Werktagen bei dir. Individuell bedruckte Varianten mit deinem Logo brauchen etwa eine Woche.",
-  },
 ];
 
 export function Faq() {

@@ -18,44 +18,15 @@ const products: Product[] = [
     slug: "tischaufsteller",
     name: "Tischaufsteller",
     tagline: "Für Restaurants, Cafés und Bars",
-    price: "29 €",
-    priceNote: "pro Stück, inkl. MwSt.",
-    features: [
-      "Acryl mit gebürsteter Metallplatte",
-      "Standfuß, kippsicher",
-      "Abwischbar – auch bei Getränkekontakt",
-      "Ab 10 Stück Mengenrabatt",
-    ],
-    accent: "plain",
-  },
-  {
-    slug: "thekenschild",
-    name: "Thekenschild",
-    tagline: "Für Friseure, Werkstätten und Praxen",
     price: "39 €",
-    priceNote: "pro Stück, inkl. MwSt.",
+    priceNote: "pro Stück",
     features: [
-      "A6-Format, sichtbar an der Kasse",
-      "Dein Logo und deine Farben aufgedruckt",
-      "Extra starker NFC-Chip (bis 4 cm Reichweite)",
-      "QR-Code auf der Rückseite",
+      "Kompaktes Format: 12,75 × 7,6 cm",
+      "Langlebiges PVC",
+      "Standfuß, kippsicher",
+      "Design beklebt",
     ],
-    highlight: "Beliebteste Wahl",
     accent: "gold",
-  },
-  {
-    slug: "karte",
-    name: "NFC-Karte",
-    tagline: "Zum Mitgeben und für die Rechnungsmappe",
-    price: "19 €",
-    priceNote: "im 3er-Set, inkl. MwSt.",
-    features: [
-      "Scheckkartenformat, PVC",
-      "Passt in jede Rechnungsmappe",
-      "Ideal für Außendienst und Lieferung",
-      "Ab 25 Stück individuell bedruckt",
-    ],
-    accent: "plain",
   },
 ];
 
@@ -68,15 +39,15 @@ export function Products() {
             Produkte
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Drei Formate. Ein Ziel.
+            Der Tischaufsteller. Weitere Formate folgen.
           </h2>
           <p className="mt-4 text-white/55">
-            Alle Varianten kommen fertig programmiert auf dein Google-Profil.
-            Einmalpreis, kein Abo, keine laufenden Kosten.
+            Kommt fertig programmiert auf dein Google-Profil. Einmalpreis,
+            kein Abo, keine laufenden Kosten.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 sm:max-w-3xl">
           {products.map((product) => (
             <article
               key={product.slug}
@@ -133,6 +104,19 @@ export function Products() {
               </Link>
             </article>
           ))}
+
+          <article className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 p-7 text-center">
+            <div className="grid h-36 w-full place-items-center rounded-xl border border-dashed border-white/10">
+              <span className="text-3xl text-white/20">+</span>
+            </div>
+
+            <h3 className="mt-6 text-xl font-semibold text-white/70">
+              Weitere Formate
+            </h3>
+            <p className="mt-1 text-sm text-white/40">
+              Es kommen bald noch mehr Produkte dazu.
+            </p>
+          </article>
         </div>
       </div>
     </section>

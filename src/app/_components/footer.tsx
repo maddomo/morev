@@ -10,7 +10,7 @@ export function Footer() {
           <span className="grid size-7 place-items-center rounded-md bg-gold-500 text-ink-950">
             <NfcIcon className="size-4" />
           </span>
-          <span className="font-semibold text-white">TapReview</span>
+          <span className="font-semibold text-white">ReviewClick</span>
         </div>
 
         <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/45">

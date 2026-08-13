@@ -14,7 +14,7 @@ const steps = [
   {
     number: "03",
     title: "Kunde hält das Handy dran",
-    text: "Ein kurzer Tipp und das Google-Bewertungsfenster öffnet sich sofort – ohne dass jemand suchen oder tippen muss. Wer kein NFC hat, nutzt den QR-Code auf der Rückseite.",
+    text: "Ein kurzer Tipp und das Google-Bewertungsfenster öffnet sich sofort – ohne dass jemand suchen oder tippen muss.",
   },
   {
     number: "04",
@@ -25,10 +25,8 @@ const steps = [
 
 const benefits = [
   "Funktioniert mit jedem modernen Smartphone (iPhone ab XR, Android)",
-  "QR-Code auf der Rückseite für ältere Geräte",
   "Einmal zahlen statt monatliches Abo",
   "Keine Batterie, kein Strom, keine Wartung",
-  "Wasserfest und wischbar – auch für die Gastronomie",
   "Ziel-Link jederzeit änderbar",
 ];
 
@@ -40,8 +38,7 @@ export function HowItWorks() {
           So funktioniert's
         </p>
         <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Von der Bestellung zur ersten Bewertung –{" "}
-          <span className="text-white/40">in unter einer Woche.</span>
+          Von der Bestellung zur ersten Bewertung
         </h2>
       </div>
 

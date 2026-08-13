@@ -16,18 +16,20 @@ export default async function Home() {
   // Damit die Bewertungs-Reihe auf dem Client sofort gefüllt ist
   void api.review.all.prefetch();
   void api.review.stats.prefetch();
+  //<TrustBar>
+  /**<Suspense fallback={<div className="h-96" />}>
+          <Reviews />
+        </Suspense>
+        
+  */
 
   return (
     <HydrateClient>
       <Nav />
       <main>
         <Hero reviewCount={stats.count} average={stats.average} />
-        <TrustBar />
         <HowItWorks />
         <Products />
-        <Suspense fallback={<div className="h-96" />}>
-          <Reviews />
-        </Suspense>
         <Faq />
         <Contact />
       </main>

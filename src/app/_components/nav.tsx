@@ -17,7 +17,7 @@ export function Nav() {
           <span className="grid size-8 place-items-center rounded-lg bg-gold-500 text-ink-950">
             <NfcIcon className="size-5" />
           </span>
-          <span className="text-lg tracking-tight">TapReview</span>
+          <span className="text-lg tracking-tight">ReviewClick</span>
         </Link>
 
         <ul className="hidden items-center gap-8 text-sm text-white/60 md:flex">

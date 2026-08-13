@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
+import { env } from "~/env";
+import { resend } from "~/server/resend";
 
 export interface Review {
   id: number;
@@ -106,11 +108,29 @@ export const reviewRouter = createTRPCRouter({
   }),
 
   /**
-   * Nimmt eine Anfrage aus dem Kontaktformular entgegen.
-   * Aktuell nur geloggt – hier später E-Mail-Versand oder CRM anbinden.
+   * Nimmt eine Anfrage aus dem Kontaktformular entgegen und verschickt sie per
+   * E-Mail (Resend) an die hinterlegte Zieladresse.
    */
-  contact: publicProcedure.input(contactSchema).mutation(({ input }) => {
-    console.log("Neue Anfrage:", input);
+  contact: publicProcedure.input(contactSchema).mutation(async ({ input }) => {
+    const { error } = await resend.emails.send({
+      from: `ReviewClick <${env.RESEND_FROM_EMAIL}>`,
+      to: env.CONTACT_RECEIVER_EMAIL,
+      replyTo: input.email,
+      subject: `Neue Anfrage: ${input.business}`,
+      text: [
+        `Name: ${input.name}`,
+        `Betrieb: ${input.business}`,
+        `E-Mail: ${input.email}`,
+        "",
+        "Nachricht:",
+        input.message ?? "(keine Angabe)",
+      ].join("\n"),
+    });
+
+    if (error) {
+      console.error("Resend-Versand fehlgeschlagen:", error);
+      throw new Error("E-Mail konnte nicht versendet werden.");
+    }
 
     return {
       ok: true as const,

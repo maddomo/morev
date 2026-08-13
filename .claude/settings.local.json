@@ -13,7 +13,8 @@
       "Bash(curl -s http://localhost:3000)",
       "Bash(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000)",
       "Bash(echo \"HTTP: $\\(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000\\)\")",
-      "Read(//tmp/**)"
+      "Read(//tmp/**)",
+      "Bash(grep -E '\\\\.\\(env|env\\\\.example\\)$')"
     ],
     "additionalDirectories": [
       "/home/moritz/personalProjects/newProjekt/t3tmp"

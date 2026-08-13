@@ -1,6 +1,6 @@
 "use client";
 
-import { type Review } from "~/server/api/routers/review";
+import type { Review } from "~/server/api/routers/review";
 import { api } from "~/trpc/react";
 
 import { GoogleIcon, StarIcon, StarRating } from "./icons";

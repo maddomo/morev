@@ -55,26 +55,6 @@ export function Hero({
               So funktioniert's
             </Link>
           </div>
-
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8">
-            <div>
-              <dt className="text-sm text-white/50">Ø Bewertung</dt>
-              <dd className="mt-1 flex items-baseline gap-1.5 text-2xl font-bold text-white">
-                {average.toFixed(1)}
-                <StarIcon className="size-4 text-gold-500" />
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-white/50">Kundenstimmen</dt>
-              <dd className="mt-1 text-2xl font-bold text-white">
-                {reviewCount}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-white/50">Lieferzeit</dt>
-              <dd className="mt-1 text-2xl font-bold text-white">2–4 Tage</dd>
-            </div>
-          </dl>
         </div>
 
         <HeroVisual />
