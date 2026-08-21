@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { ArrowIcon, CheckIcon, NfcIcon, StarIcon } from "./icons";
+import prod1 from "../../../public/prod12.jpeg";
 
 interface Product {
   slug: string;
@@ -11,6 +13,7 @@ interface Product {
   features: string[];
   highlight?: string;
   accent: "gold" | "plain";
+  image?: typeof prod1;
 }
 
 const products: Product[] = [
@@ -27,6 +30,7 @@ const products: Product[] = [
       "Design beklebt",
     ],
     accent: "gold",
+    image: prod1,
   },
 ];
 
@@ -63,7 +67,7 @@ export function Products() {
                 </span>
               )}
 
-              <ProductPreview accent={product.accent} />
+              <ProductPreview accent={product.accent} image={product.image} />
 
               <h3 className="mt-6 text-xl font-semibold text-white">
                 {product.name}
@@ -123,25 +127,42 @@ export function Products() {
   );
 }
 
-/** Stilisierte Produktvorschau, damit die Seite ohne Fotos auskommt. */
-function ProductPreview({ accent }: { accent: Product["accent"] }) {
+/** Produktvorschau: zeigt ein Foto, falls vorhanden, sonst eine stilisierte Grafik. */
+function ProductPreview({
+  accent,
+  image,
+}: {
+  accent: Product["accent"];
+  image?: Product["image"];
+}) {
   return (
     <div
-      className={`grid h-36 place-items-center rounded-xl border ${
+      className={`grid place-items-center overflow-hidden rounded-xl border ${
+        image ? "aspect-3/4 w-full" : "h-36"
+      } ${
         accent === "gold"
           ? "border-gold-500/25 bg-ink-950/50"
           : "border-white/10 bg-ink-950/50"
       }`}
     >
-      <div className="rounded-lg border border-white/10 bg-linear-to-br from-ink-700 to-ink-800 px-6 py-4 text-center shadow-lg">
-        <NfcIcon className="mx-auto size-6 text-gold-500" />
-        <p className="mt-2 text-xs font-semibold text-white">Bewerte uns</p>
-        <div className="mt-1.5 flex justify-center gap-0.5 text-gold-500">
-          {Array.from({ length: 5 }, (_, index) => (
-            <StarIcon key={index} className="size-2.5" />
-          ))}
+      {image ? (
+        <Image
+          src={image}
+          alt=""
+          className="h-full w-full object-cover"
+          placeholder="blur"
+        />
+      ) : (
+        <div className="rounded-lg border border-white/10 bg-linear-to-br from-ink-700 to-ink-800 px-6 py-4 text-center shadow-lg">
+          <NfcIcon className="mx-auto size-6 text-gold-500" />
+          <p className="mt-2 text-xs font-semibold text-white">Bewerte uns</p>
+          <div className="mt-1.5 flex justify-center gap-0.5 text-gold-500">
+            {Array.from({ length: 5 }, (_, index) => (
+              <StarIcon key={index} className="size-2.5" />
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
